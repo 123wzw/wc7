@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT 网络流量监控大屏</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <header class="header">
+      <h1>物联网设备网络流量监控中心</h1>
+      <div class="header-info">
+        <span class="threat-badge" id="threat-badge">
+          <span class="threat-icon">⚠️</span>
+          <span class="threat-count" id="threat-count">0</span>
+        </span>
+        <span class="status-indicator"></span>
+        <span id="connection-status">连接中...</span>
+        <span class="divider">|</span>
+        <span id="current-time">--:--:--</span>
+      </div>
+    </header>
+
+    <div class="alert-panel" id="alert-panel">
+      <div class="alert-panel-header">
+        <h3>🔴 威胁洞察</h3>
+        <span class="alert-count" id="alert-count">0 个活动告警</span>
+      </div>
+      <div class="alert-list" id="alert-list">
+        <div class="alert-empty">暂无威胁检测</div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-panel">
+        <div class="panel-card topology-panel">
+          <div class="panel-header">
+            <h2>网络拓扑图</h2>
+            <span class="panel-subtitle">设备通信关系与流量分布</span>
+          </div>
+          <div id="topology-chart" class="chart-container"></div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background: #00d4ff;"></span>
+              <span>网关</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: #7cff7c;"></span>
+              <span>传感器</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: #ff7c7c;"></span>
+              <span>摄像头</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: #ffcc00;"></span>
+              <span>服务器</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background: #c084fc;"></span>
+              <span>交换机</span>
+            </div>
+            <div class="legend-divider"></div>
+            <div class="legend-item">
+              <span class="legend-arrow" style="color: #00d4ff;">→</span>
+              <span>正向流量</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-arrow" style="color: #f59e0b;">→</span>
+              <span>反向流量</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+              <div class="stat-value" id="total-bandwidth">0</div>
+              <div class="stat-label">总带宽 (Mbps)</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔗</div>
+            <div class="stat-content">
+              <div class="stat-value" id="device-count">0</div>
+              <div class="stat-label">在线设备数</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📡</div>
+            <div class="stat-content">
+              <div class="stat-value" id="link-count">0</div>
+              <div class="stat-label">通信链路</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-content">
+              <div class="stat-value" id="avg-packet-loss">0</div>
+              <div class="stat-label">平均丢包率 (%)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card bandwidth-panel">
+          <div class="panel-header">
+            <h2>带宽趋势</h2>
+            <span class="panel-subtitle">过去 10 分钟全量带宽变化</span>
+          </div>
+          <div id="bandwidth-chart" class="chart-container"></div>
+        </div>
+
+        <div class="panel-card links-panel">
+          <div class="panel-header">
+            <h2>实时链路详情</h2>
+            <span class="panel-subtitle">按流量排序</span>
+          </div>
+          <div id="links-list" class="links-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tooltip" class="tooltip"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
